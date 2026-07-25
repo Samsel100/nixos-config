@@ -13,40 +13,120 @@
   };
 
   home.packages = with pkgs; [
-    # Terminal
     kitty
 
-    # File manager
-    thunar
+    zsh-powerlevel10k
 
-    # Browser
+    thunar
+    thunar-archive-plugin
+    file-roller
+
+    unzip
+    zip
+    p7zip
+    gzip
+
     firefox
 
-    # Editor
     vscode
 
-    # Hyprland ecosystem
     waybar
     rofi
     hyprpaper
     hyprlock
     hypridle
 
-    # Utilities
     wl-clipboard
     blueman
     git
+    pavucontrol
 
-    # CLI tools
     btop
     fastfetch
+
+    nerd-fonts.jetbrains-mono
+
+    quickshell
   ];
 
   programs.git = {
     enable = true;
-    userName = "Samsel100";
-    userEmail = "samtorn123@gmail.com";
+    settings.user.name = "Samsel100";
+    settings.user.email = "samtorn123@gmail.com";
   };
 
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+
+    enableCompletion = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+    historySubstringSearch.enable = true;
+
+    shellAliases = {
+      la = "ls -A";
+      nupdate = "cd ~/nixos-config && nix flake update";
+      nswitch = "sudo nixos-rebuild switch --flake ~/nixos-config";
+      nupgrade = "cd ~/nixos-config && nix flake update && sudo nixos-rebuild switch --flake .";
+      ngc = "sudo nix-env --delete-generations +3 && sudo nix-collect-garbage";
+      ngc-all = "sudo nix-collect-garbage -d";
+      nconfig = "code ~/nixos-config";
+    };
+
+    oh-my-zsh = {
+      enable = true;
+      theme = "";
+      plugins = [
+        "git"
+        "sudo"
+      ];
+    };
+
+    initContent = ''
+      [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+    '';
+
+    plugins = [
+      {
+        name = "powerlevel10k";
+        src = pkgs.zsh-powerlevel10k;
+        file = "share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
+      }
+    ];
+  };
+
+  gtk = {
+    enable = true;
+
+    theme = {
+      name = "Adwaita-dark";
+      package = pkgs.gnome-themes-extra;
+    };
+
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
+    };
+
+    cursorTheme = {
+      name = "Bibata-Modern-Ice";
+      package = pkgs.bibata-cursors;
+      size = 24;
+    };
+
+    font = {
+      name = "JetBrainsMono Nerd Font";
+      size = 10;
+    };
+
+    gtk3.extraConfig = {
+      gtk-application-prefer-dark-theme = 1;
+    };
+
+    gtk4.extraConfig = {
+      gtk-application-prefer-dark-theme = 1;
+    };
+  };
+
+  fonts.fontconfig.enable = true;
 }
