@@ -30,11 +30,11 @@
 
     vscode
 
-    waybar
     rofi
     hyprpaper
     hyprlock
     hypridle
+    quickshell
 
     wl-clipboard
     blueman
@@ -45,8 +45,6 @@
     fastfetch
 
     nerd-fonts.jetbrains-mono
-
-    quickshell
   ];
 
   programs.git = {
