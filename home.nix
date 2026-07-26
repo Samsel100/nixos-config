@@ -8,6 +8,12 @@
 
   programs.home-manager.enable = true;
 
+  xdg.enable = true;
+
+  xdg.configFile."hypr".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/nixos-config/dotfiles/hypr";
+
   home.sessionVariables = {
     NIXOS_OZONE_WL = "1";
   };
@@ -31,9 +37,6 @@
     vscode
 
     rofi
-    hyprpaper
-    hyprlock
-    hypridle
     quickshell
 
     wl-clipboard
@@ -46,6 +49,12 @@
 
     nerd-fonts.jetbrains-mono
   ];
+
+  services.hyprpaper.enable = true;
+
+  programs.hyprlock.enable = true;
+
+  services.hypridle.enable = true;
 
   programs.git = {
     enable = true;
