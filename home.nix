@@ -42,7 +42,7 @@
     pavucontrol
 
     btop
-    fastfetch
+    nitch
 
     nerd-fonts.jetbrains-mono
   ];
@@ -97,19 +97,13 @@
     enable = true;
 
     theme = {
-      name = "Adwaita-dark";
-      package = pkgs.gnome-themes-extra;
+      name = "Flat-Remix-GTK-Blue-Dark";
+      package = pkgs.flat-remix-gtk;
     };
 
     iconTheme = {
-      name = "Papirus-Dark";
-      package = pkgs.papirus-icon-theme;
-    };
-
-    cursorTheme = {
-      name = "Bibata-Modern-Ice";
-      package = pkgs.bibata-cursors;
-      size = 24;
+      name = "Yaru-blue";
+      package = pkgs.yaru-theme;
     };
 
     font = {
@@ -123,6 +117,22 @@
 
     gtk4.extraConfig = {
       gtk-application-prefer-dark-theme = 1;
+    };
+  };
+
+  home.pointerCursor = {
+    enable = true;
+
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Ice";
+    size = 24;
+
+    gtk.enable = true;
+    x11.enable = true;
+
+    hyprcursor = {
+      enable = true;
+      size = 24;
     };
   };
 
