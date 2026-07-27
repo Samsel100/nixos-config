@@ -12,7 +12,7 @@
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
 
-  hardware.bluetooth.enable = true;
+  hardware.i2c.enable = true;
 
   time.timeZone = "Europe/Amsterdam";
 
@@ -51,9 +51,18 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
 
-  services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
+  services.displayManager = {
+    autoLogin = {
+      enable = true;
+      user = "sam";
+    };
+
+    sddm = {
+      enable = true;
+      wayland.enable = true;
+    };
+
+    defaultSession = "hyprland";
   };
 
   programs.hyprland = {
@@ -63,6 +72,22 @@
   };
 
   programs.dconf.enable = true;
+
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
+  security.rtkit.enable = true;
+
+  services.pipewire = {
+    enable = true;
+    pulse.enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+  };
+
+  services.blueman.enable = true;
 
   system.stateVersion = "26.05";
 }

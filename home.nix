@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   home.username = "sam";
@@ -38,19 +38,20 @@
 
     rofi
     quickshell
+    hyprpaper
 
     wl-clipboard
-    blueman
     git
     pavucontrol
+    brightnessctl
+    ddcutil
+    libnotify
 
     btop
     nitch
 
     nerd-fonts.jetbrains-mono
   ];
-
-  services.hyprpaper.enable = true;
 
   programs.hyprlock.enable = true;
 
