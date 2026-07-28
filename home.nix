@@ -8,6 +8,10 @@
 
   programs.home-manager.enable = true;
 
+  imports = [
+    inputs.noctalia.homeModules.default
+  ];
+
   xdg.enable = true;
 
   xdg.configFile."hypr".source =
@@ -23,8 +27,6 @@
 
     zsh-powerlevel10k
 
-    thunar
-    thunar-archive-plugin
     file-roller
 
     unzip
@@ -51,7 +53,26 @@
     nitch
 
     nerd-fonts.jetbrains-mono
+
+    dotnet-sdk_8
   ];
+
+  programs.noctalia = {
+    enable = true;
+
+    settings = { # This may also be a string or path to a .toml file.
+      theme = {
+        mode = "dark";
+        source = "builtin";
+        builtin = "Catppuccin";
+      };
+
+      wallpaper = {
+        enabled = true;
+        default.path = "${config.home.homeDirectory}/Pictures/Wallpapers/Tree Moon.jpg";
+      };
+    };
+  };
 
   programs.hyprlock.enable = true;
 
@@ -92,6 +113,10 @@
 
     initContent = ''
       [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+      if [[ -o interactive ]]; then
+        nitch
+      fi
     '';
 
     plugins = [
@@ -147,4 +172,12 @@
   };
 
   fonts.fontconfig.enable = true;
+
+  xdg.desktopEntries.godot = {
+    name = "Godot Engine";
+    exec = "/opt/godot/Godot_v4.7.1-stable_mono_linux.x86_64 %U";
+    icon = "${config.home.homeDirectory}/nixos-config/dotfiles/godot/godot.png";
+    terminal = false;
+    categories = [ "Development" "IDE" ];
+  };
 }

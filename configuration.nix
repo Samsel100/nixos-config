@@ -6,7 +6,10 @@
   ];
 
   # Bootloader.
-  boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot = {
+    enable = true;
+    configurationLimit = 4;
+  };
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "nixos";
@@ -71,11 +74,41 @@
     xwayland.enable = true;
   };
 
-  programs.dconf.enable = true;
-
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
+  };
+
+  programs.thunar.enable = true;
+
+  programs.thunar.plugins = with pkgs; [
+    thunar-archive-plugin
+  ];
+
+  programs.xfconf.enable = true;
+
+  services.gvfs.enable = true;
+  services.tumbler.enable = true;
+
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      fontconfig
+      libX11
+      wayland
+      libxkbcommon
+
+      vulkan-loader
+      libGL
+      libXcursor
+      libXi
+      libXrandr
+      libXrender
+      libXext
+      libXfixes
+      alsa-lib
+      pulseaudio
+    ];
   };
 
   security.rtkit.enable = true;
@@ -88,6 +121,10 @@
   };
 
   services.blueman.enable = true;
+
+  services.power-profiles-daemon.enable = true;
+
+  services.upower.enable = true;
 
   system.stateVersion = "26.05";
 }

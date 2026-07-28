@@ -1,5 +1,5 @@
 global terminal    = "kitty"
 global fileManager = "thunar"
-global menu        = "rofi -show drun"
+global menu        = "noctalia msg panel-toggle launcher"
 global browser = "firefox"
 global scriptsDir = "$HOME/nixos-config/dotfiles/hypr/scripts/"

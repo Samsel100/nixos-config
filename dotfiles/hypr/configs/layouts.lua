@@ -12,6 +12,6 @@ hl.config({
 
 hl.config({
     scrolling = {
-        column_width = 0.6,
+        column_width = 0.5,
     },
 })

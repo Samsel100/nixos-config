@@ -1,14 +1,20 @@
+hl.bind("SUPER + TAB", hl.dsp.exec_cmd("qs ipc -c overview call overview toggle"))
 hl.bind("SUPER + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + B", hl.dsp.exec_cmd(browser))
 hl.bind("SUPER + S", hl.dsp.exec_cmd(menu))
+hl.bind("SUPER + W", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))
+hl.bind("SUPER + C", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center system"))
+
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 
 hl.bind("CTRL + ALT + S", hl.dsp.exec_cmd("systemctl suspend"))
 hl.bind("CTRL + ALT + Q", hl.dsp.exec_cmd("shutdown now"))
+hl.bind("CTRL + ALT + P", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
 
 hl.bind("SUPER + A", hl.dsp.window.fullscreen("maximized", "toggle"))
-hl.bind("SUPER + SPACE", hl.dsp.window.float({ action = "toggle" }))
+hl.bind("SUPER + F", hl.dsp.window.float({ action = "toggle" }))
 
 hl.bind("SUPER + J", hl.dsp.layout("togglesplit"))
 
@@ -36,10 +42,23 @@ hl.bind("SUPER + right", hl.dsp.focus({ direction = "right" }))
 hl.bind("SUPER + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind("SUPER + down",  hl.dsp.focus({ direction = "down" }))
 
-hl.bind("ALT + Tab", function()
-    hl.dispatch(hl.dsp.window.cycle_next())
-    hl.dispatch(hl.dsp.window.bring_to_top())
-end)
+hl.bind("SUPER + SHIFT + right", hl.dsp.window.resize({ x = 100, y = 0, relative = true}), { repeating = true })
+hl.bind("SUPER + SHIFT + left", hl.dsp.window.resize({ x = -100, y = 0, relative = true}), { repeating = true })
+hl.bind("SUPER + SHIFT + up", hl.dsp.window.resize({ x = 0, y = -100, relative = true}), { repeating = true })
+hl.bind("SUPER + SHIFT + down", hl.dsp.window.resize({ x = 0, y = 100, relative = true}), { repeating = true })
+
+hl.bind("SUPER + CTRL + right", hl.dsp.window.swap({direction = "right"}))
+hl.bind("SUPER + CTRL + left", hl.dsp.window.swap({direction = "left"}))
+hl.bind("SUPER + CTRL + up", hl.dsp.window.swap({direction = "up"}))
+hl.bind("SUPER + CTRL + down", hl.dsp.window.swap({direction = "down"}))
+
+
+-- hl.bind("ALT + Tab", function()
+--     hl.dispatch(hl.dsp.window.cycle_next())
+--     hl.dispatch(hl.dsp.window.bring_to_top())
+-- end)
+
+hl.bind("ALT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher"))
 
 for i = 1, 10 do
     local key = i % 10
