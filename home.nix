@@ -48,6 +48,7 @@
     brightnessctl
     ddcutil
     libnotify
+    mpv
 
     btop
     nitch
