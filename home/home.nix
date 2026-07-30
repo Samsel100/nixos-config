@@ -5,14 +5,12 @@
     inputs.noctalia.homeModules.default
 
     ./packages.nix
-    ./links.nix
 
     ./programs/git.nix
     ./programs/zsh.nix
     ./programs/noctalia.nix
-    ./programs/hyprland.nix
     ./programs/hypridle.nix
-    ./programs.hyprlock.nix
+    ./programs/hyprlock.nix
 
     ./desktop/gtk.nix
     ./desktop/cursor.nix
@@ -30,4 +28,6 @@
   home.sessionVariables.NIXOS_OZONE_WL = "1";
 
   xdg.enable = true;
+
+  xdg.configFile."hypr".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/hypr";
 }
