@@ -4,29 +4,13 @@
   programs.noctalia = {
     enable = true;
 
-    plugins = {
-      sources = [
-        {
-          enabled = true;
-          name = "Official";
-          url = "https://github.com/noctalia-dev/official-plugins";
-        }
-        {
-          enabled = true;
-          name = "Community";
-          url = "https://github.com/noctalia-dev/community-plugins";
-        }
-      ];
-
-      states = {
-        "nightwatch75/todo" = {
-          enabled = true;
-          sourceUrl = "https://github.com/noctalia-dev/community-plugins";
-        };
-      };
-    };
-
     settings = {
+      plugins = {
+        enabled = [
+          "nightwatch75/todo"
+        ];
+      };
+
       accessibility.ui_scale = 1.4;
 
       bar = {
