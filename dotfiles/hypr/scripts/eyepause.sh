@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-WORK_TIME=5
+WORK_TIME=1200
 BREAK_TIME=20
 
 while true; do
