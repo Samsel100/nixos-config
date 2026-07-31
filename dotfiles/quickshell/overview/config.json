@@ -58,9 +58,9 @@
     "specialEmptyWorkspaceWallpaper": "",
     "effects": {
       "enableBackdrop": true,
-      "backdropOpacity": 0.9,
-      "panelOpacity": 0.92,
-      "workspaceOpacity": 0.86,
+      "backdropOpacity": 1.0,
+      "panelOpacity": 1.0,
+      "workspaceOpacity": 1.0,
       "emptyWorkspaceWallpaperOverlayOpacity": 0.18,
       "windowOverlayOpacity": 0.22,
       "enableBlur": false,

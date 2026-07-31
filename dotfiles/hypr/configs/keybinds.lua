@@ -6,15 +6,17 @@ hl.bind("SUPER + B", hl.dsp.exec_cmd(browser))
 hl.bind("SUPER + S", hl.dsp.exec_cmd(menu))
 hl.bind("SUPER + W", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))
 hl.bind("SUPER + C", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center system"))
+hl.bind("SUPER + R", hl.dsp.exec_cmd("noctalia msg panel-toggle yuuto/calculator:panel"))
 
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 
 hl.bind("CTRL + ALT + S", hl.dsp.exec_cmd("systemctl suspend"))
 hl.bind("CTRL + ALT + Q", hl.dsp.exec_cmd("shutdown now"))
 hl.bind("CTRL + ALT + P", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
+hl.bind("CTRL + ALT + L", hl.dsp.exec_cmd("noctalia msg session lock"))
 
 hl.bind("SUPER + A", hl.dsp.window.fullscreen("maximized", "toggle"))
-hl.bind("SUPER + F", hl.dsp.window.float({ action = "toggle" }))
+hl.bind("SUPER + SPACE", hl.dsp.window.float({ action = "toggle" }))
 
 hl.bind("SUPER + J", hl.dsp.layout("togglesplit"))
 
@@ -60,22 +62,19 @@ for i = 1, 10 do
     hl.bind("SUPER + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
 
-hl.bind("SUPER + U",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind("SUPER + SHIFT + U", hl.dsp.window.move({ workspace = "special:magic" }))
-
-hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind("SUPER + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind("SUPER + grave",         hl.dsp.workspace.toggle_special("magic"))
+hl.bind("SUPER + SHIFT + grave", hl.dsp.window.move({ workspace = "special:magic" }))
 
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 local ipc = "noctalia msg "
 
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up"))
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down"))
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("noctalia msg volume-mute"))
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("noctalia msg brightness-up"))
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("noctalia msg brightness-down"))
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up"), { repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down"), { repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("noctalia msg volume-mute"), { repeating = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("noctalia msg brightness-up"), { repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("noctalia msg brightness-down"), { repeating = true })
 
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
