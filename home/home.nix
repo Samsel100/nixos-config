@@ -11,6 +11,7 @@
     ./programs/noctalia.nix
     ./programs/hypridle.nix
     ./programs/hyprlock.nix
+    ./programs/vscode.nix
 
     ./desktop/gtk.nix
     ./desktop/cursor.nix
@@ -25,8 +26,11 @@
 
   programs.home-manager.enable = true;
 
-  home.sessionVariables.NIXOS_OZONE_WL = "1";
-
+  home.sessionVariables = {
+    NIXOS_OZONE_WL = "1";
+    DOTNET_ROOT = "${pkgs.dotnet-sdk_8}/share/dotnet";
+  };
+  
   xdg.enable = true;
 
   xdg.configFile."hypr".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/hypr";

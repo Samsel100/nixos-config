@@ -5,13 +5,13 @@
     enable = true;
 
     theme = {
-      name = "Flat-Remix-GTK-Blue-Dark";
-      package = pkgs.flat-remix-gtk;
+      package = pkgs.gnome-themes-extra;
+      name = "Adwaita-dark";
     };
 
     iconTheme = {
-      name = "Yaru-blue";
-      package = pkgs.yaru-theme;
+      package = pkgs.adwaita-icon-theme;
+      name = "Adwaita";
     };
 
     font = {

@@ -5,7 +5,6 @@
     kitty
     file-roller
     firefox
-    vscode
     libreoffice
     discord
     localsend
@@ -24,6 +23,8 @@
     p7zip
     gzip
     appimage-run
+    hyprpicker
+    python3
 
     ffmpegthumbnailer
     unar
