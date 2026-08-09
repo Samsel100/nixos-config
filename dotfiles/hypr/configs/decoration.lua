@@ -16,7 +16,7 @@ hl.config({
 
         allow_tearing = false,
 
-        layout = "dwindle",
+        layout = "scrolling",
     },
 
     decoration = {
@@ -35,9 +35,10 @@ hl.config({
 
         blur = {
             enabled   = false,
-            size      = 3,
-            passes    = 1,
+            size      = 5,
+            passes    = 3,
             vibrancy  = 0.1696,
+            new_optimizations = true,
         },
     },
 

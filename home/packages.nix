@@ -9,6 +9,8 @@
     discord
     localsend
     loupe
+    prismlauncher
+    audacity
 
     quickshell
     wl-clipboard
@@ -34,6 +36,7 @@
     ripgrep
     fzf
     zoxide
+    socat
 
     neovim
     yazi
