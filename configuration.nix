@@ -64,7 +64,7 @@
       wayland.enable = true;
     };
 
-    defaultSession = "hyprland";
+    defaultSession = "niri";
   };
 
   programs.hyprland = {
@@ -72,6 +72,8 @@
     withUWSM = true;
     xwayland.enable = true;
   };
+
+  programs.niri.enable = true;
 
   hardware.bluetooth = {
     enable = true;

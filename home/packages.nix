@@ -11,6 +11,7 @@
     loupe
     prismlauncher
     audacity
+    cider-2
 
     quickshell
     wl-clipboard
@@ -37,6 +38,7 @@
     fzf
     zoxide
     socat
+    xwayland-satellite
 
     neovim
     yazi
