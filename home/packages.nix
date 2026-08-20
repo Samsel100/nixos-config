@@ -43,7 +43,6 @@
 
     neovim
     yazi
-    zsh-powerlevel10k
     btop
     nitch
     fastfetch

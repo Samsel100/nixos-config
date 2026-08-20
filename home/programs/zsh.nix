@@ -29,8 +29,6 @@
     };
 
     initContent = ''
-      [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
       function y() {
         local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
 
@@ -48,13 +46,5 @@
         nitch
       fi
     '';
-
-    plugins = [
-      {
-        name = "powerlevel10k";
-        src = pkgs.zsh-powerlevel10k;
-        file = "share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
-      }
-    ];
   };
 }

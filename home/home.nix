@@ -8,6 +8,7 @@
 
     ./programs/git.nix
     ./programs/zsh.nix
+    ./programs/starship.nix
     ./programs/noctalia.nix
     ./programs/hypridle.nix
     ./programs/hyprlock.nix

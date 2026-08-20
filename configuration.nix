@@ -14,6 +14,12 @@
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
 
+  networking.firewall = {
+    enable = true;
+    allowedTCPPorts = [ 53317 ];
+    allowedUDPPorts = [ 53317 ];
+  };
+
   hardware.i2c.enable = true;
 
   time.timeZone = "Europe/Amsterdam";

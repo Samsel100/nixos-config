@@ -92,7 +92,7 @@ blur {
     saturation 1
 }
 
-spawn-sh-at-startup "noctalia shell"
+spawn-sh-at-startup "noctalia -d"
 spawn-sh-at-startup "$HOME/nixos-config/scripts/eyepause.sh"
 
 
