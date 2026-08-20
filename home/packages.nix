@@ -12,6 +12,7 @@
     prismlauncher
     audacity
     cider-2
+    obsidian
 
     quickshell
     wl-clipboard
@@ -45,6 +46,7 @@
     zsh-powerlevel10k
     btop
     nitch
+    fastfetch
     cava
     terminaltexteffects
 

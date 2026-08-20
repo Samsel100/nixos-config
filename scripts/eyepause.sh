@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 WORK_TIME=1200
-BREAK_TIME=20
+BREAK_TIME=25
 BREAK_TIME_MILISECONDS=20000
 
 while true; do
