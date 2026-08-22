@@ -44,7 +44,6 @@ layout {
         proportion 0.33333
         proportion 0.5
         proportion 0.66667
-        proportion 1.0
     }
 
     default-column-width { proportion 0.5; }
@@ -64,6 +63,7 @@ layout {
     }
 
     shadow {
+        off
         softness 30
         spread 5
         offset x=0 y=5
@@ -83,6 +83,11 @@ layout {
         place-within-column
     }
 }
+
+workspace "a"
+workspace "b"
+workspace "c"
+workspace "d"
 
 blur {
     // off
@@ -233,6 +238,7 @@ binds {
     // ============================================================
 
     Mod+A     { fullscreen-window; }
+    Mod+Shift+A     { maximize-column; }
     Mod+Space { toggle-window-floating; }
 
     // ============================================================
