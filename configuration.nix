@@ -129,9 +129,15 @@
 
   services.blueman.enable = true;
 
-  services.power-profiles-daemon.enable = true;
-
   services.upower.enable = true;
+  
+  services.tlp = {
+    enable = true;
+
+    settings = {
+      STOP_CHARGE_THRESH_BAT0 = 1;
+    };
+  };
 
   system.stateVersion = "26.05";
 }

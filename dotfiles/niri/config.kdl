@@ -98,8 +98,6 @@ blur {
 }
 
 spawn-sh-at-startup "noctalia -d"
-spawn-sh-at-startup "$HOME/nixos-config/scripts/eyepause.sh"
-
 
 hotkey-overlay {
     skip-at-startup
@@ -186,14 +184,17 @@ window-rule {
     open-floating true
 
     default-window-height { proportion 0.5; }
-    default-column-width { proportion 0.5; }
+    default-column-width { proportion 0.25; }
 
-        opacity 0.7
+    default-floating-position x=0 y=8 relative-to="top"
+}
 
-    background-effect {
-        blur true
-        xray false
-    }
+window-rule {
+    match app-id="^thunar$" title=r#"^Rename"#
+
+    open-floating true
+    default-column-width { fixed 200; }
+    default-window-height { fixed 100; }
 }
 
 layer-rule {
@@ -220,6 +221,7 @@ binds {
     Mod+R { spawn-sh "noctalia msg panel-toggle yuuto/calculator:panel"; }
 
     Mod+Shift+S { spawn-sh "noctalia msg screenshot-region"; }
+    Mod+Shift+D { spawn-sh "hyprpicker | wl-copy"; }
 
 
     // ============================================================
@@ -284,11 +286,11 @@ binds {
     }
 
     Mod+Shift+Up {
-        set-column-width "-5%";
+        set-window-height "-5%";
     }
 
     Mod+Shift+Down {
-        set-column-width "+5%";
+        set-window-height "+5%";
     }
 
     Mod+Slash {

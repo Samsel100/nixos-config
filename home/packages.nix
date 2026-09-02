@@ -13,8 +13,8 @@
     audacity
     cider-2
     obsidian
+    freetube
 
-    quickshell
     wl-clipboard
     git
     pavucontrol
@@ -29,6 +29,7 @@
     appimage-run
     hyprpicker
     python3
+    tree
 
     ffmpegthumbnailer
     unar
@@ -41,13 +42,13 @@
     socat
     xwayland-satellite
 
-    neovim
     yazi
     btop
     nitch
     fastfetch
     cava
     terminaltexteffects
+    cmatrix
 
     nerd-fonts.jetbrains-mono
 
