@@ -30,6 +30,10 @@
     hyprpicker
     python3
     tree
+    rclone
+    linecast
+    lavat
+    neovim
 
     ffmpegthumbnailer
     unar
@@ -53,5 +57,6 @@
     nerd-fonts.jetbrains-mono
 
     dotnet-sdk_8
+    omnisharp-roslyn
   ];
 }

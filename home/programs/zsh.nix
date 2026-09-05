@@ -17,6 +17,7 @@
       ngc = "sudo nix-env --delete-generations +3 && sudo nix-collect-garbage";
       ngc-all = "sudo nix-collect-garbage -d";
       nconfig = "code ~/nixos-config";
+      gsync = "rclone bisync ~/Documents/GoogleDrive gdrive: -P";
     };
 
     oh-my-zsh = {

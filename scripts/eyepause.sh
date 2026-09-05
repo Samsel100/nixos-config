@@ -2,7 +2,7 @@
 
 WORK_TIME=1200
 BREAK_TIME=25
-BREAK_TIME_MILISECONDS=20000
+BREAK_TIME_MILISECONDS=25000
 
 while true; do
     sleep "$WORK_TIME"
@@ -14,8 +14,6 @@ while true; do
         -t $BREAK_TIME_MILISECONDS \
         "Look at something at least 6 meters away for 20 seconds."
 
-    mpv --no-video ~/nixos-config/assets/notification.oga
-
     sleep "$BREAK_TIME"
 
     notify-send \
@@ -24,5 +22,6 @@ while true; do
     "Eye break complete" \
     "Enjoy your fresh eyes!"
 
-    mpv --no-video ~/nixos-config/assets/notification.oga
+    sleep "1"
+    noctalia msg wallpaper-random
 done

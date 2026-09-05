@@ -118,6 +118,11 @@
     ];
   };
 
+  environment.systemPackages = with pkgs; [
+    gcc
+    tree-sitter
+  ];
+
   security.rtkit.enable = true;
 
   services.pipewire = {
