@@ -14,11 +14,14 @@
     cider-2
     obsidian
     freetube
+    signal-desktop
+    quodlibet
 
     wl-clipboard
     git
     pavucontrol
     brightnessctl
+    playerctl
     ddcutil
     libnotify
     mpv
@@ -32,7 +35,6 @@
     tree
     rclone
     linecast
-    lavat
     neovim
 
     ffmpegthumbnailer
