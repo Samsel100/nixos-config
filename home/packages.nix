@@ -32,6 +32,7 @@
     appimage-run
     hyprpicker
     python3
+    uv
     tree
     rclone
     linecast

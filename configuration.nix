@@ -47,6 +47,19 @@
     };
   };
 
+  services.printing = {
+    enable = true;
+    drivers = with pkgs; [
+      # your printer driver, if needed
+    ];
+  };
+
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+
   users.users.sam = {
     isNormalUser = true;
     description = "Sam Torn";
