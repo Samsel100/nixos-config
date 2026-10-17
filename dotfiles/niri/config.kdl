@@ -99,8 +99,8 @@ workspace "c"
 workspace "d"
 
 blur {
-    // off
-    passes 1
+    off
+    passes 3
     offset 3
     noise 0
     saturation 1
@@ -214,6 +214,17 @@ window-rule {
 }
 
 window-rule {
+    match app-id="dev.noctalia.Noctalia"
+
+    open-floating true
+
+    default-window-height { proportion 0.75; }
+    default-column-width { proportion 0.5; }
+
+    default-floating-position x=0 y=8 relative-to="top"
+}
+
+window-rule {
     match app-id="^thunar$" title=r#"^Rename"#
 
     open-floating true
@@ -244,6 +255,8 @@ binds {
     Mod+W { spawn-sh "noctalia msg panel-toggle wallpaper"; }
     Mod+V { spawn-sh "noctalia msg panel-toggle control-center audio"; }
     Mod+R { spawn-sh "noctalia msg panel-toggle yuuto/calculator:panel"; }
+    Mod+O { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    Mod+Shift+C { spawn-sh "noctalia msg settings-toggle"; }
 
     Mod+Shift+S { spawn-sh "noctalia msg screenshot-region"; }
     Mod+D { spawn-sh "noctalia msg plugin oldirtty/color_picker:service all pick"; }
@@ -254,8 +267,8 @@ binds {
     // System
     // ============================================================
 
-    Ctrl+Alt+S { spawn "systemctl" "suspend"; }
-    Ctrl+Alt+Q { spawn "systemctl" "poweroff"; }
+    Ctrl+Alt+S allow-when-locked=true { spawn "systemctl" "suspend"; }
+    Ctrl+Alt+Q allow-when-locked=true { spawn "systemctl" "poweroff"; }
 
     Ctrl+Alt+P { spawn-sh "noctalia msg panel-toggle session"; }
     Ctrl+Alt+L { spawn-sh "noctalia msg session lock"; }
