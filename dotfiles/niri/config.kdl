@@ -252,7 +252,7 @@ binds {
     Mod+B { spawn "firefox"; }
     Mod+C { spawn-sh "code"; }
     Mod+S { spawn-sh "noctalia msg panel-toggle launcher"; }
-    Mod+W { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+    Mod+W  { spawn-sh "noctalia msg panel-toggle wallpaper"; }
     Mod+V { spawn-sh "noctalia msg panel-toggle control-center audio"; }
     Mod+R { spawn-sh "noctalia msg panel-toggle yuuto/calculator:panel"; }
     Mod+O { spawn-sh "noctalia msg panel-toggle clipboard"; }
