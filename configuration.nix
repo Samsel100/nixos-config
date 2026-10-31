@@ -99,6 +99,8 @@
     powerOnBoot = true;
   };
 
+  hardware.graphics.enable = true;
+
   programs.thunar.enable = true;
 
   programs.thunar.plugins = with pkgs; [
