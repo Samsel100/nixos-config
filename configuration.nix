@@ -50,7 +50,6 @@
   services.printing = {
     enable = true;
     drivers = with pkgs; [
-      # your printer driver, if needed
     ];
   };
 

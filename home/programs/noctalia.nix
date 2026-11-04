@@ -61,7 +61,7 @@
         };
 
         default = {
-          capsule_fill = "outline";
+          capsule_fill = "outline_variant";
           center = [ "clock" "date" ];
           end = [ "cpu" "ram" "battery" "network" ];
           font_family = "JetBrainsMono Nerd Font Mono";

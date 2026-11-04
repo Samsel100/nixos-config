@@ -257,6 +257,7 @@ binds {
     Mod+R { spawn-sh "noctalia msg panel-toggle yuuto/calculator:panel"; }
     Mod+O { spawn-sh "noctalia msg panel-toggle clipboard"; }
     Mod+Shift+C { spawn-sh "noctalia msg settings-toggle"; }
+    Mod+Grave { spawn-sh "noctalia msg panel-toggle control-center"; }
 
     Mod+Shift+S { spawn-sh "noctalia msg screenshot-region"; }
     Mod+D { spawn-sh "noctalia msg plugin oldirtty/color_picker:service all pick"; }
@@ -290,9 +291,6 @@ binds {
     Mod+L { focus-column-right; }
     Mod+K    { focus-window-up; }
     Mod+J  { focus-window-down; }
-
-    Mod+Grave { center-column; }
-
 
     // ============================================================
     // Move / swap
