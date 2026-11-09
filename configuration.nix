@@ -91,6 +91,10 @@
   #   xwayland.enable = true;
   # };
 
+  security.sudo.extraConfig = ''
+    Defaults pwfeedback
+  '';
+
   programs.niri.enable = true;
 
   hardware.bluetooth = {

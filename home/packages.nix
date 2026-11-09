@@ -6,7 +6,7 @@
     file-roller
     firefox
     libreoffice
-    discord
+    webcord
     localsend
     loupe
     prismlauncher
