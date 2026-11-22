@@ -18,6 +18,7 @@
       ngc-all = "sudo nix-collect-garbage -d";
       nconfig = "code ~/nixos-config";
       gsync = "rclone bisync ~/Documents/GoogleDrive gdrive: -P";
+      cls = "printf \"\\033c\"";
     };
 
     oh-my-zsh = {
