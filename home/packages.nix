@@ -16,6 +16,7 @@
     freetube
     signal-desktop
     quodlibet
+    obs-studio
 
     wl-clipboard
     git
