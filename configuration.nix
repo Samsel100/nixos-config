@@ -17,7 +17,7 @@
   networking.firewall = {
     enable = true;
     allowedTCPPorts = [ 53317 7777 ];
-    allowedUDPPorts = [ 53317 ];
+    allowedUDPPorts = [ 53317 7777 ];
   };
 
   hardware.i2c.enable = true;
