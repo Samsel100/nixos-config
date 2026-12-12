@@ -3,6 +3,7 @@
 {
   imports = [
     inputs.noctalia.homeModules.default
+    inputs.luciole.homeModules.default
 
     ./packages.nix
 
@@ -11,6 +12,7 @@
     ./programs/starship.nix
     ./programs/noctalia.nix
     ./programs/vscode.nix
+    ./programs/luciole.nix
 
     ./desktop/gtk.nix
     ./desktop/cursor.nix
@@ -38,4 +40,5 @@
   xdg.configFile."cava".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/cava";
   xdg.configFile."btop".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/btop";
   xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/nvim";
+  xdg.configFile."umbriel".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/umbriel";
 }

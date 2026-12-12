@@ -1,8 +1,9 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   imports = [
     ./hardware-configuration.nix
+    inputs.umbriel.nixosModules.default
   ];
 
   boot.loader.systemd-boot = {
@@ -84,7 +85,7 @@
       wayland.enable = true;
     };
 
-    defaultSession = "niri";
+    defaultSession = "umbriel";
   };
 
   # programs.hyprland = {
@@ -98,6 +99,8 @@
   '';
 
   programs.niri.enable = true;
+
+  programs.umbriel.enable = true;
 
   hardware.bluetooth = {
     enable = true;

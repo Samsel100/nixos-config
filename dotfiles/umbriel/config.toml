@@ -1,0 +1,324 @@
+
+[general]
+attach_modal_dialogs = true
+autostart = [
+  "noctalia",
+  "sh -c \"$HOME/nixos-config/scripts/eyepause.sh\"",
+]
+mod_key = "Super"
+show_cheatsheet = false
+
+[events]
+lid_close = "umbriel msg output-disable eDP-1"
+lid_open = "umbriel msg output-enable eDP-1"
+
+[output."eDP-1"]
+mode = "3072x1920@60"
+scale = 1.2
+transform = "normal"
+workspaces = 5
+
+[output."HDMI-A-1"]
+mode = "3840x2160@60"
+scale = 1.0
+transform = "normal"
+workspaces = 5
+
+[input.keyboard]
+numlock_toggle = true
+options = "caps:escape"
+
+[input.touchpad]
+natural_scroll = true
+sensitivity = 0.4
+tap = true
+
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 1.0
+hover_raises = true
+
+[input.cursor]
+follows_focus = true
+
+[layout]
+extent_presets = [0.33333, 0.5, 0.66667]
+gap = 8
+mode = "scrolling"
+
+[layout.scrolling]
+center_focused = "never"
+center_underfull_strip = true
+default_extent_fraction = 0.5
+
+[appearance]
+border_width = 3
+corner_radius = 15
+outer_border_width = 0
+prefer_no_csd = true
+
+[appearance.blur]
+enabled = false
+noise = 0.0
+passes = 3
+radius = 3
+saturation = 1.0
+
+[appearance.shadow]
+enabled = false
+offset_x = 0
+offset_y = 5
+softness = 50
+
+[appearance.title_bar]
+button_background = true
+button_corner_radius = -1
+button_gap = 8
+button_glyph = "hover"
+button_glyph_size = -1
+button_glyph_stroke = -1
+button_padding = -1
+button_position = "left"
+button_size = -1
+buttons = ["minimize", "maximize", "close"]
+font = "JetBrainsMono Nerd Font Mono"
+height = 28
+mode = "off"
+title_align = "center"
+
+[colors.title_bar]
+background = "#1e1e2eFF"
+background_unfocused = "#1e1e2eFF"
+text = "#CDD6F4FF"
+text_unfocused = "#A6ADC8FF"
+
+close = "#F38BA8FF"
+close_glyph = "#1E1E2EFF"
+close_glyph_hover = "#1E1E2EFF"
+
+maximize = "#89B4FAFF"
+maximize_glyph = "#1E1E2EFF"
+maximize_glyph_hover = "#1E1E2EFF"
+
+minimize = "#F9E2AFFF"
+minimize_glyph = "#1E1E2EFF"
+minimize_glyph_hover = "#1E1E2EFF"
+
+[colors]
+backdrop = "#00000000"
+shadow = "#000000AA"
+
+[colors.border]
+focused = "#89b4fa"
+unfocused = "#585b70"
+
+[hot_corners.top_left]
+enabled = false
+
+[keybinds]
+
+"Alt+Shift+Tab" = {action = "spawn noctalia msg window-switcher hold reverse", repeat = false}
+"Alt+Tab" = {action = "spawn noctalia msg window-switcher hold", repeat = false}
+"Mod+B" = "spawn firefox"
+"Mod+C" = "spawn code"
+"Mod+D" = "spawn noctalia msg plugin oldirtty/color_picker:service all pick"
+"Mod+E" = "spawn thunar"
+"Mod+Grave" = "spawn noctalia msg panel-toggle control-center"
+"Mod+O" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+Q" = {action = "window-close", repeat = false}
+"Mod+R" = "spawn noctalia msg panel-toggle yuuto/calculator:panel"
+"Mod+Return" = {action = "spawn kitty", repeat = false}
+"Mod+S" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Shift+C" = "spawn noctalia msg settings-toggle"
+"Mod+Shift+D" = "spawn noctalia msg panel-toggle oldirtty/color_picker:panel"
+"Mod+Shift+S" = "spawn noctalia msg screenshot-region"
+"Mod+V" = "spawn noctalia msg panel-toggle control-center audio"
+"Mod+W" = "spawn noctalia msg panel-toggle wallpaper"
+
+"Ctrl+Alt+L" = "spawn noctalia msg session lock"
+"Ctrl+Alt+P" = "spawn noctalia msg panel-toggle session"
+"Ctrl+Alt+Q" = {action = "spawn systemctl poweroff", allow_when_locked = true}
+"Ctrl+Alt+S" = {action = "spawn systemctl suspend", allow_when_locked = true}
+
+"Mod+A" = {action = "window-toggle-fullscreen", repeat = false}
+"Mod+Shift+A" = {action = "window-toggle-maximize", repeat = false}
+"Mod+Space" = {action = "window-toggle-floating", repeat = false}
+"Mod+T" = {action = "column-toggle-tabbed", repeat = false}
+
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+J" = "window-move-down"
+"Mod+Ctrl+K" = "window-move-up"
+"Mod+Ctrl+L" = "column-move-right"
+
+"Mod+Alt+H" = "window-consume-or-expel-left"
+"Mod+Alt+L" = "window-consume-or-expel-right"
+
+"Mod+Shift+H" = "window-modify-primary-extent -0.05"
+"Mod+Shift+J" = "window-modify-secondary-extent +0.05"
+"Mod+Shift+K" = "window-modify-secondary-extent -0.05"
+"Mod+Shift+L" = "window-modify-primary-extent +0.05"
+
+"Mod+Semicolon" = "window-cycle-primary-extent"
+"Mod+Shift+Semicolon" = "window-cycle-primary-extent-back"
+
+"Mod+0" = "workspace-switch --index 10"
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+
+"Mod+Shift+0" = "window-move-to-workspace --index 10"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+"Mod+WheelDown" = "workspace-next"
+"Mod+WheelUp" = "workspace-previous"
+
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+WheelRight" = "window-focus-right"
+
+"Mod+Ctrl+WheelLeft" = "column-move-left"
+"Mod+Ctrl+WheelRight" = "column-move-right"
+
+"Mod+Ctrl+WheelDown" = "window-move-to-workspace-next"
+"Mod+Ctrl+WheelUp" = "window-move-to-workspace-previous"
+
+"XF86AudioLowerVolume" = {action = "spawn noctalia msg volume-down", allow_when_locked = true}
+"XF86AudioMute" = {action = "spawn noctalia msg volume-mute", allow_when_locked = true}
+"XF86AudioRaiseVolume" = {action = "spawn noctalia msg volume-up", allow_when_locked = true}
+"XF86MonBrightnessDown" = {action = "spawn noctalia msg brightness-down", allow_when_locked = true}
+"XF86MonBrightnessUp" = {action = "spawn noctalia msg brightness-up", allow_when_locked = true}
+
+"XF86AudioNext" = {action = "spawn playerctl next", allow_when_locked = true}
+"XF86AudioPause" = {action = "spawn playerctl play-pause", allow_when_locked = true}
+"XF86AudioPlay" = {action = "spawn playerctl play-pause", allow_when_locked = true}
+"XF86AudioPrev" = {action = "spawn playerctl previous", allow_when_locked = true}
+
+"Mod+Tab" = {action = "overview-toggle", repeat = false}
+
+"Mod+Shift+Tab" = {action = "overview-toggle spread", repeat = false}
+
+"Mod+N" = "workspace-set-layout stacking"
+"Mod+Shift+N" = "workspace-set-layout scrolling"
+
+[[window_rule]]
+match.is_floating = true
+shadow = true
+title_bar = "forced"
+
+[[window_rule]]
+match.layout = "stacking"
+title_bar = "forced"
+
+[[window_rule]]
+match.is_dialog = true
+title_bar_buttons = ["close"]
+
+[[window_rule]]
+default_scrolling_extent = 0.33333
+match.app_id = ["^thunar$", "^kitty$"]
+
+[[window_rule]]
+default_scrolling_extent = 0.66667
+match.app_id = "^code$"
+
+[[window_rule]]
+default_scrolling_extent = 1.0
+match.app_id = ["^Godot$", "^Aseprite$"]
+
+[[window_rule]]
+default_floating = true
+default_floating_size = {width = 0.25, height = 0.5}
+default_position = {x = 0, y = 8, anchor = "top"}
+match.app_id = [
+  "^org[.]pulseaudio[.]pavucontrol$",
+  "^blueman-manager$",
+]
+
+[[window_rule]]
+default_floating = true
+default_floating_size = {width = 0.5, height = 0.75}
+default_position = {x = 0, y = 8, anchor = "top"}
+match.app_id = "^dev[.]noctalia[.]Noctalia$"
+
+[[window_rule]]
+default_floating = true
+default_floating_size_px = {width = 200, height = 100}
+match.app_id = "^thunar$"
+match.title = "^Rename"
+
+[animation]
+curve = "easeout"
+duration_ms = 250
+enabled = true
+
+[animation.windows_in]
+curve = "spring:1,1400"
+enabled = true
+scale = 0.5
+style = "popin"
+
+[animation.windows_out]
+curve = "spring:1,1400"
+enabled = true
+scale = 0.8
+style = "popin"
+
+[animation.windows_move]
+curve = "spring:1,800"
+enabled = true
+
+[animation.windows_resize]
+curve = "spring:1,900"
+enabled = true
+
+[animation.windows_opacity]
+curve = "spring:1,900"
+enabled = true
+
+[animation.workspaces]
+curve = "spring:1,1000"
+style = "slide"
+
+[animation.overview]
+curve = "spring:1,800"
+enabled = true
+workspace_curve = "spring:1,1000"
+
+[animation.scratchpad]
+blur = false
+curve = "spring:1,800"
+dim = 0.8
+enabled = true
+
+[animation.dialogs]
+dim = 0.3
+enabled = true
+
+[animation.border]
+curve = "spring:1,900"
+enabled = false
+
+[animation.dim_unfocused]
+dim = 0.0
+enabled = true
+
+[animation.layers]
+enabled = false

@@ -12,6 +12,10 @@
     noctalia = {
       url = "github:noctalia-dev/noctalia";
     };
+
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+
+    luciole.url = "github:noctalia-dev/luciole/cachix";
   };
 
   nixConfig = {
