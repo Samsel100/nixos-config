@@ -109,12 +109,6 @@
 
   hardware.graphics.enable = true;
 
-  programs.thunar.enable = true;
-
-  programs.thunar.plugins = with pkgs; [
-    thunar-archive-plugin
-  ];
-
   programs.xfconf.enable = true;
 
   services.gvfs.enable = true;

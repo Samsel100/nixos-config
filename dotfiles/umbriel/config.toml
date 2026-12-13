@@ -122,7 +122,7 @@ enabled = false
 "Mod+B" = "spawn firefox"
 "Mod+C" = "spawn code"
 "Mod+D" = "spawn noctalia msg plugin oldirtty/color_picker:service all pick"
-"Mod+E" = "spawn thunar"
+"Mod+E" = "spawn luciole"
 "Mod+Grave" = "spawn noctalia msg panel-toggle control-center"
 "Mod+O" = "spawn noctalia msg panel-toggle clipboard"
 "Mod+Q" = {action = "window-close", repeat = false}
@@ -233,7 +233,7 @@ title_bar_buttons = ["close"]
 
 [[window_rule]]
 default_scrolling_extent = 0.33333
-match.app_id = ["^thunar$", "^kitty$"]
+match.app_id = ["^dev.noctalia.luciole$", "^kitty$"]
 
 [[window_rule]]
 default_scrolling_extent = 0.66667
@@ -246,7 +246,6 @@ match.app_id = ["^Godot$", "^Aseprite$"]
 [[window_rule]]
 default_floating = true
 default_floating_size = {width = 0.25, height = 0.5}
-default_position = {x = 0, y = 8, anchor = "top"}
 match.app_id = [
   "^org[.]pulseaudio[.]pavucontrol$",
   "^blueman-manager$",
@@ -255,13 +254,12 @@ match.app_id = [
 [[window_rule]]
 default_floating = true
 default_floating_size = {width = 0.5, height = 0.75}
-default_position = {x = 0, y = 8, anchor = "top"}
 match.app_id = "^dev[.]noctalia[.]Noctalia$"
 
 [[window_rule]]
 default_floating = true
 default_floating_size_px = {width = 200, height = 100}
-match.app_id = "^thunar$"
+match.app_id = "^luciole$"
 match.title = "^Rename"
 
 [animation]
