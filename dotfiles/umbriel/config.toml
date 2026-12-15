@@ -4,6 +4,7 @@ attach_modal_dialogs = true
 autostart = [
   "noctalia",
   "sh -c \"$HOME/nixos-config/scripts/eyepause.sh\"",
+  "sh -c \"$HOME/nixos-config/scripts/monitors.sh\"",
 ]
 mod_key = "Super"
 show_cheatsheet = false
@@ -96,11 +97,11 @@ close = "#F38BA8FF"
 close_glyph = "#1E1E2EFF"
 close_glyph_hover = "#1E1E2EFF"
 
-maximize = "#89B4FAFF"
+maximize = "#F9E2AFFF"
 maximize_glyph = "#1E1E2EFF"
 maximize_glyph_hover = "#1E1E2EFF"
 
-minimize = "#F9E2AFFF"
+minimize = "#A6E3A1FF"
 minimize_glyph = "#1E1E2EFF"
 minimize_glyph_hover = "#1E1E2EFF"
 
@@ -114,6 +115,10 @@ unfocused = "#585b70"
 
 [hot_corners.top_left]
 enabled = false
+
+[[scratchpad]]
+layout.mode = "scrolling"
+name = "special"
 
 [keybinds]
 
@@ -166,7 +171,6 @@ enabled = false
 "Mod+Semicolon" = "window-cycle-primary-extent"
 "Mod+Shift+Semicolon" = "window-cycle-primary-extent-back"
 
-"Mod+0" = "workspace-switch --index 10"
 "Mod+1" = "workspace-switch --index 1"
 "Mod+2" = "workspace-switch --index 2"
 "Mod+3" = "workspace-switch --index 3"
@@ -177,7 +181,6 @@ enabled = false
 "Mod+8" = "workspace-switch --index 8"
 "Mod+9" = "workspace-switch --index 9"
 
-"Mod+Shift+0" = "window-move-to-workspace --index 10"
 "Mod+Shift+1" = "window-move-to-workspace --index 1"
 "Mod+Shift+2" = "window-move-to-workspace --index 2"
 "Mod+Shift+3" = "window-move-to-workspace --index 3"
@@ -187,6 +190,8 @@ enabled = false
 "Mod+Shift+7" = "window-move-to-workspace --index 7"
 "Mod+Shift+8" = "window-move-to-workspace --index 8"
 "Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+"Mod+U" = "scratchpad-toggle special"
 
 "Mod+WheelDown" = "workspace-next"
 "Mod+WheelUp" = "workspace-previous"
@@ -215,8 +220,8 @@ enabled = false
 
 "Mod+Shift+Tab" = {action = "overview-toggle spread", repeat = false}
 
-"Mod+N" = "workspace-set-layout stacking"
-"Mod+Shift+N" = "workspace-set-layout scrolling"
+"Mod+0" = "workspace-set-layout toggle scrolling stacking dwindle master"
+"Mod+I" = "workspace-set-layout toggle scrolling stacking"
 
 [[window_rule]]
 match.is_floating = true

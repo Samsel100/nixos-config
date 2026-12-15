@@ -34,11 +34,11 @@ end
 local lastFocusMode = nil
 
 local function updateFocusMode(workspace)
-  local mode = workspace ~= nil and workspace.layout == "stacking"
-    and "off"
-    or "sloppy"
+  local stacking = workspace ~= nil and workspace.layout == "stacking"
 
-  -- Avoid sending redundant configuration updates.
+  local mode = stacking and "off" or "sloppy"
+  local opacity = stacking and "1.0" or "0.75"
+
   if mode == lastFocusMode then
     return
   end
@@ -51,6 +51,14 @@ local function updateFocusMode(workspace)
     "set",
     "input.focus.follows_mouse",
     '"' .. mode .. '"'
+  })
+
+  noctalia.runAsync({
+    "umbriel",
+    "config",
+    "set",
+    "appearance.drag_opacity",
+    opacity
   })
 end
 
