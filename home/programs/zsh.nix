@@ -19,6 +19,7 @@
       nconfig = "code ~/nixos-config";
       gsync = "rclone bisync ~/Documents/GoogleDrive gdrive: -P";
       cls = "printf \"\\033c\"";
+      ns = "nix-search-tv print | fzf --preview 'nix-search-tv preview {}' --scheme history";
     };
 
     oh-my-zsh = {

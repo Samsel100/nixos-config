@@ -38,6 +38,7 @@
     rclone
     linecast
     neovim
+    nix-search-tv
 
     ffmpegthumbnailer
     unar

@@ -1,3 +1,7 @@
+[include]
+files = [
+  "~/.config/umbriel/effects/window.toml",
+]
 
 [general]
 attach_modal_dialogs = true
@@ -15,13 +19,13 @@ lid_open = "umbriel msg output-enable eDP-1"
 
 [output."eDP-1"]
 mode = "3072x1920@60"
-scale = 1.2
+scale = 1.44
 transform = "normal"
 workspaces = 5
 
 [output."HDMI-A-1"]
 mode = "3840x2160@60"
-scale = 1.0
+scale = 1.2
 transform = "normal"
 workspaces = 5
 
@@ -44,7 +48,7 @@ follows_focus = true
 
 [layout]
 extent_presets = [0.33333, 0.5, 0.66667]
-gap = 8
+gap = 7
 mode = "scrolling"
 
 [layout.scrolling]
@@ -54,12 +58,12 @@ default_extent_fraction = 0.5
 
 [appearance]
 border_width = 3
-corner_radius = 15
+corner_radius = 13
 outer_border_width = 0
 prefer_no_csd = true
 
 [appearance.blur]
-enabled = false
+enabled = true
 noise = 0.0
 passes = 3
 radius = 3
@@ -68,13 +72,13 @@ saturation = 1.0
 [appearance.shadow]
 enabled = false
 offset_x = 0
-offset_y = 5
+offset_y = 0
 softness = 50
 
 [appearance.title_bar]
 button_background = true
 button_corner_radius = -1
-button_gap = 8
+button_gap = 7
 button_glyph = "hover"
 button_glyph_size = -1
 button_glyph_stroke = -1
@@ -83,9 +87,26 @@ button_position = "left"
 button_size = -1
 buttons = ["minimize", "maximize", "close"]
 font = "JetBrainsMono Nerd Font Mono"
-height = 28
+height = 23
 mode = "off"
 title_align = "center"
+
+[overview]
+background_blur = true
+close_buttons = true
+right_button_pan = false
+scroll_factor_horizontal = 1.0
+scroll_factor_vertical = 1.0
+shortcut_keys = "1234567890"
+shortcuts = true
+titles = true
+workspace_wallpaper = true
+zoom = 0.5
+
+[colors.overview]
+background_tint = "#1E1E2E40"
+badge = "#89B4FAFF"
+workspace_background = "#00000044"
 
 [colors.title_bar]
 background = "#1e1e2eFF"
@@ -216,14 +237,16 @@ name = "special"
 "XF86AudioPlay" = {action = "spawn playerctl play-pause", allow_when_locked = true}
 "XF86AudioPrev" = {action = "spawn playerctl previous", allow_when_locked = true}
 
-"Mod+Tab" = {action = "overview-toggle", repeat = false}
-
 "Mod+Shift+Tab" = {action = "overview-toggle spread", repeat = false}
+"Mod+Tab" = {action = "overview-toggle", repeat = false}
 
 "Mod+0" = "workspace-set-layout toggle scrolling stacking dwindle master"
 "Mod+I" = "workspace-set-layout toggle scrolling stacking"
 
 [[window_rule]]
+border_color_focused = "#45475aff"
+border_color_unfocused = "#45475aff"
+border_width = 0
 match.is_floating = true
 shadow = true
 title_bar = "forced"
@@ -239,14 +262,17 @@ title_bar_buttons = ["close"]
 [[window_rule]]
 default_scrolling_extent = 0.33333
 match.app_id = ["^dev.noctalia.luciole$", "^kitty$"]
+match.is_floating = false
 
 [[window_rule]]
 default_scrolling_extent = 0.66667
 match.app_id = "^code$"
+match.is_floating = false
 
 [[window_rule]]
 default_scrolling_extent = 1.0
 match.app_id = ["^Godot$", "^Aseprite$"]
+match.is_floating = false
 
 [[window_rule]]
 default_floating = true
@@ -261,11 +287,11 @@ default_floating = true
 default_floating_size = {width = 0.5, height = 0.75}
 match.app_id = "^dev[.]noctalia[.]Noctalia$"
 
-[[window_rule]]
-default_floating = true
-default_floating_size_px = {width = 200, height = 100}
-match.app_id = "^luciole$"
-match.title = "^Rename"
+[[layer_rule]]
+blur = true
+blur_ignore_alpha = 1
+blur_optimized = false
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
 
 [animation]
 curve = "easeout"
@@ -273,16 +299,16 @@ duration_ms = 250
 enabled = true
 
 [animation.windows_in]
-curve = "spring:1,1400"
+curve = "easeout"
+duration_ms = 300
+effect = "window-slide-up"
 enabled = true
-scale = 0.5
-style = "popin"
 
 [animation.windows_out]
-curve = "spring:1,1400"
+curve = "easein"
+duration_ms = 100
+effect = "window-slide-down"
 enabled = true
-scale = 0.8
-style = "popin"
 
 [animation.windows_move]
 curve = "spring:1,800"
@@ -306,9 +332,9 @@ enabled = true
 workspace_curve = "spring:1,1000"
 
 [animation.scratchpad]
-blur = false
+blur = true
 curve = "spring:1,800"
-dim = 0.8
+dim = 0
 enabled = true
 
 [animation.dialogs]
@@ -324,4 +350,4 @@ dim = 0.0
 enabled = true
 
 [animation.layers]
-enabled = false
+enabled = true

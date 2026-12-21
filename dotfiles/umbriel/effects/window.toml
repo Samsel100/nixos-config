@@ -1,0 +1,7 @@
+[effects.preset.window-slide-up]
+kind = "animation"
+shader = "window_in.glsl"
+
+[effects.preset.window-slide-down]
+kind = "animation"
+shader = "window_out.glsl"
