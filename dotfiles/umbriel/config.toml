@@ -103,6 +103,9 @@ titles = true
 workspace_wallpaper = true
 zoom = 0.5
 
+[overview.spread]
+workspace_strip = false
+
 [colors.overview]
 background_tint = "#1E1E2E40"
 badge = "#89B4FAFF"
@@ -288,9 +291,8 @@ default_floating_size = {width = 0.5, height = 0.75}
 match.app_id = "^dev[.]noctalia[.]Noctalia$"
 
 [[layer_rule]]
-blur = true
+blur = false
 blur_ignore_alpha = 1
-blur_optimized = false
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
 
 [animation]

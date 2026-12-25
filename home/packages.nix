@@ -17,6 +17,7 @@
     signal-desktop
     quodlibet
     obs-studio
+    aseprite
 
     wl-clipboard
     git

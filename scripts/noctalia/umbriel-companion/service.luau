@@ -33,7 +33,15 @@ end
 
 local lastFocusMode = nil
 
+local overviewOpen = false
+local pendingFocusUpdate = false
+
 local function updateFocusMode(workspace)
+  if overviewOpen then
+    pendingFocusUpdate = true
+    return
+  end
+
   local stacking = workspace ~= nil and workspace.layout == "stacking"
 
   local mode = stacking and "off" or "sloppy"
@@ -105,6 +113,28 @@ end
 local function onEvent(event, data)
   -- The connection to the compositor dropped; the shell reconnects on its own
   -- and Umbriel sends fresh snapshots once the stream is back.
+
+  if event == "overview" and type(data) == "table" then
+    local wasOpen = overviewOpen
+    overviewOpen = data.open == true
+
+    if wasOpen and not overviewOpen and pendingFocusUpdate then
+      pendingFocusUpdate = false
+
+      -- Find the currently focused workspace, not the one
+      -- that was focused when the overview opened.
+      for _, workspace in ipairs(workspaces) do
+        if workspace.focused == true then
+          lastFocusMode = nil
+          updateFocusMode(workspace)
+          break
+        end
+      end
+    end
+
+    return
+  end
+
   if event == "reset" then
     available = false
     workspaces = {}
@@ -171,5 +201,7 @@ publish()
 -- Other compositors have event streams too, with their own event names (Hyprland
 -- also sends "submap"), so only Umbriel's is read.
 if noctalia.compositor.name() == "umbriel" then
-  noctalia.compositor.subscribe({ events = { "workspaces", "windows", "submap" } }, onEvent)
+  noctalia.compositor.subscribe({
+    events = { "workspaces", "windows", "submap", "overview" }
+  }, onEvent)
 end
