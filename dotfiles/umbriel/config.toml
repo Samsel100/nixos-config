@@ -170,6 +170,11 @@ name = "special"
 "Mod+V" = "spawn noctalia msg panel-toggle control-center audio"
 "Mod+W" = "spawn noctalia msg panel-toggle wallpaper"
 
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+
+"Mod+Ctrl+0" = "zoom-reset"
+
 "Ctrl+Alt+L" = "spawn noctalia msg session lock"
 "Ctrl+Alt+P" = "spawn noctalia msg panel-toggle session"
 "Ctrl+Alt+Q" = {action = "spawn systemctl poweroff", allow_when_locked = true}
@@ -229,11 +234,11 @@ name = "special"
 "Mod+WheelLeft" = "window-focus-left"
 "Mod+WheelRight" = "window-focus-right"
 
-"Mod+Ctrl+WheelLeft" = "column-move-left"
-"Mod+Ctrl+WheelRight" = "column-move-right"
+"Mod+Shift+WheelLeft" = "column-move-left"
+"Mod+Shift+WheelRight" = "column-move-right"
 
-"Mod+Ctrl+WheelDown" = "window-move-to-workspace-next"
-"Mod+Ctrl+WheelUp" = "window-move-to-workspace-previous"
+"Mod+Shift+WheelDown" = "window-move-to-workspace-next"
+"Mod+Shift+WheelUp" = "window-move-to-workspace-previous"
 
 "XF86AudioLowerVolume" = {action = "spawn noctalia msg volume-down", allow_when_locked = true}
 "XF86AudioMute" = {action = "spawn noctalia msg volume-mute", allow_when_locked = true}
@@ -249,7 +254,7 @@ name = "special"
 "Mod+Shift+Tab" = {action = "overview-toggle spread", repeat = false}
 "Mod+Tab" = {action = "overview-toggle", repeat = false}
 
-"Mod+0" = "workspace-set-layout toggle scrolling dwindle stacking master"
+"Mod+0" = "workspace-set-layout toggle scrolling dwindle stacking"
 "Mod+I" = "workspace-set-layout toggle scrolling stacking"
 
 [[window_rule]]

@@ -4,13 +4,13 @@ let
   nixosPlymouth = pkgs.runCommand "nixos-plymouth-theme" {} ''
     mkdir -p $out/share/plymouth/themes/nixos
 
-    cp ${./../assets/plymouth/nixos.plymouth} \
+    cp ${../../assets/plymouth/nixos.plymouth} \
       $out/share/plymouth/themes/nixos/nixos.plymouth
 
-    cp ${./../assets/plymouth/nixos.script} \
+    cp ${../../assets/plymouth/nixos.script} \
       $out/share/plymouth/themes/nixos/nixos.script
 
-    cp ${./../assets/plymouth/nixos-logo.png} \
+    cp ${../../assets/plymouth/nixos-logo.png} \
       $out/share/plymouth/themes/nixos/nixos-logo.png
   '';
 in
