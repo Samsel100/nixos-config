@@ -2,17 +2,9 @@
 
 {
   imports = [
-    ./hardware-configuration.nix
     inputs.umbriel.nixosModules.default
   ];
 
-  boot.loader.systemd-boot = {
-    enable = true;
-    configurationLimit = 4;
-  };
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  networking.hostName = "nixos";
   networking.networkmanager.enable = true;
 
   networking.firewall = {
@@ -20,6 +12,12 @@
     allowedTCPPorts = [ 53317 7777 ];
     allowedUDPPorts = [ 53317 7777 ];
   };
+
+  boot.loader.systemd-boot = {
+    enable = true;
+    configurationLimit = 4;
+  };
+  boot.loader.efi.canTouchEfiVariables = true;
 
   hardware.i2c.enable = true;
 
@@ -100,17 +98,9 @@
     defaultSession = "umbriel";
   };
 
-  # programs.hyprland = {
-  #   enable = true;
-  #   withUWSM = true;
-  #   xwayland.enable = true;
-  # };
-
   security.sudo.extraConfig = ''
     Defaults pwfeedback
   '';
-
-  programs.niri.enable = true;
 
   programs.umbriel.enable = true;
 
@@ -162,16 +152,6 @@
   };
 
   services.blueman.enable = true;
-
-  services.upower.enable = true;
-  
-  services.tlp = {
-    enable = true;
-
-    settings = {
-      STOP_CHARGE_THRESH_BAT0 = 1;
-    };
-  };
 
   system.stateVersion = "26.05";
 }

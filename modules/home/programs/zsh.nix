@@ -1,5 +1,24 @@
-{ pkgs, ... }:
+{ pkgs, host, ... }:
 
+let
+  commonAliases = {
+    la = "ls -A";
+    nupdate = "cd ~/nixos-config && nix flake update";
+
+    ngc = "sudo nix-env --delete-generations +3 && sudo nix-collect-garbage";
+    ngc-all = "sudo nix-collect-garbage -d";
+
+    gsync = "rclone bisync ~/Documents/GoogleDrive gdrive: -P";
+
+    cls = "printf \"\\033c\"";
+    ns = "nix-search-tv print | fzf --preview 'nix-search-tv preview {}' --scheme history";
+  };
+
+  hostAliases = {
+    nswitch = "sudo nixos-rebuild switch --flake ~/nixos-config#${host}";
+    nupgrade = "cd ~/nixos-config && nix flake update && sudo nixos-rebuild switch --flake .#${host}";
+  };
+in
 {
   programs.zsh = {
     enable = true;
@@ -9,18 +28,7 @@
     syntaxHighlighting.enable = true;
     historySubstringSearch.enable = true;
 
-    shellAliases = {
-      la = "ls -A";
-      nupdate = "cd ~/nixos-config && nix flake update";
-      nswitch = "sudo nixos-rebuild switch --flake ~/nixos-config";
-      nupgrade = "cd ~/nixos-config && nix flake update && sudo nixos-rebuild switch --flake .";
-      ngc = "sudo nix-env --delete-generations +3 && sudo nix-collect-garbage";
-      ngc-all = "sudo nix-collect-garbage -d";
-      nconfig = "code ~/nixos-config";
-      gsync = "rclone bisync ~/Documents/GoogleDrive gdrive: -P";
-      cls = "printf \"\\033c\"";
-      ns = "nix-search-tv print | fzf --preview 'nix-search-tv preview {}' --scheme history";
-    };
+    shellAliases = commonAliases // hostAliases;
 
     oh-my-zsh = {
       enable = true;

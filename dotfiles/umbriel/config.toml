@@ -29,6 +29,12 @@ scale = 1.2
 transform = "normal"
 workspaces = 5
 
+[output."HDMI-A-2"]
+mode = "3840x2160@60"
+scale = 1.2
+transform = "normal"
+workspaces = 5
+
 [input.keyboard]
 numlock_toggle = true
 options = "caps:escape"

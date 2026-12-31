@@ -1,5 +1,5 @@
 {
-  description = "Nixos config flake";
+  description = "NixOS config flake";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -14,24 +14,43 @@
     luciole.url = "github:noctalia-dev/luciole/cachix";
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      specialArgs = {inherit inputs;};
-      modules = [
-       ./configuration.nix
-       home-manager.nixosModules.default
+  outputs = { self, nixpkgs, home-manager, ... }@inputs:
+    let
+      system = "x86_64-linux";
 
-       {
-        home-manager.useGlobalPkgs = true;
-        home-manager.useUserPackages = true;
+      mkHost = host: nixpkgs.lib.nixosSystem {
+        inherit system;
 
-        home-manager.extraSpecialArgs = {
+        specialArgs = {
           inherit inputs;
+          inherit host;
         };
 
-        home-manager.users.sam = import ./home/home.nix;
-       }
-      ];
+        modules = [
+          ./hosts/${host}/default.nix
+
+          home-manager.nixosModules.default
+
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+
+              extraSpecialArgs = {
+                inherit inputs;
+                inherit host;
+              };
+
+              users.sam = import ./hosts/${host}/home.nix;
+            };
+          }
+        ];
+      };
+    in
+    {
+      nixosConfigurations = {
+        laptop = mkHost "laptop";
+        desktop = mkHost "desktop";
+      };
     };
-  };
 }
