@@ -1,6 +1,10 @@
 { pkgs, lib, ... }:
 
 {
+    systemd.services.minecraft-server = {
+        wantedBy = lib.mkForce [];
+    };
+
     services.minecraft-server = {
         enable = true;
         eula = true;
@@ -8,6 +12,7 @@
         declarative = true;
 
         serverProperties = {
+            level-name = "world";
             server-port = 25565;
             difficulty = "hard";
             gamemode = "survival";
@@ -15,8 +20,10 @@
             motd = "The Village";
             online-mode = true;
             white-list = false;
-            view-distance = 20;
+            view-distance = 32;
             simulation-distance = 8;
         };
+
+        jvmOpts = "-Xms2G -Xmx20G";
     };
 }

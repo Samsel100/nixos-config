@@ -1,5 +1,19 @@
 { config, pkgs, inputs, ... }:
 
+let
+  nixosPlymouth = pkgs.runCommand "nixos-plymouth-theme" {} ''
+    mkdir -p $out/share/plymouth/themes/nixos
+
+    cp ${./../assets/plymouth/nixos.plymouth} \
+      $out/share/plymouth/themes/nixos/nixos.plymouth
+
+    cp ${./../assets/plymouth/nixos.script} \
+      $out/share/plymouth/themes/nixos/nixos.script
+
+    cp ${./../assets/plymouth/nixos-logo.png} \
+      $out/share/plymouth/themes/nixos/nixos-logo.png
+  '';
+in
 {
   imports = [
     inputs.umbriel.nixosModules.default
@@ -13,11 +27,32 @@
     allowedUDPPorts = [ 53317 7777 ];
   };
 
-  boot.loader.systemd-boot = {
-    enable = true;
-    configurationLimit = 4;
+  boot = {
+    plymouth = {
+      enable = true;
+
+      theme = "nixos";
+      themePackages = [ nixosPlymouth ];
+    };
+
+    consoleLogLevel = 3;
+    kernelParams = [
+      "quiet"
+      "rd.udev.log_level=3"
+      "rd.systemd.show_status=auto"
+    ];
+
+    loader = {
+      timeout = 0;
+
+      systemd-boot = {
+        enable = true;
+        configurationLimit = 4;
+      };
+
+      efi.canTouchEfiVariables = true;
+    };
   };
-  boot.loader.efi.canTouchEfiVariables = true;
 
   hardware.i2c.enable = true;
 

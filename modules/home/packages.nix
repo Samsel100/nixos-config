@@ -1,5 +1,12 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
+let
+  asepritePkgs = import inputs.nixpkgs-aseprite {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfreePredicate = pkg:
+      builtins.elem (pkgs.lib.getName pkg) [ "aseprite" ];
+  };
+in
 {
   home.packages = with pkgs; [
     kitty
@@ -17,7 +24,7 @@
     signal-desktop
     quodlibet
     obs-studio
-    aseprite
+    asepritePkgs.aseprite
 
     wl-clipboard
     git
