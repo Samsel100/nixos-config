@@ -249,7 +249,7 @@ name = "special"
 "Mod+Shift+Tab" = {action = "overview-toggle spread", repeat = false}
 "Mod+Tab" = {action = "overview-toggle", repeat = false}
 
-"Mod+0" = "workspace-set-layout toggle scrolling stacking dwindle master"
+"Mod+0" = "workspace-set-layout toggle scrolling dwindle stacking master"
 "Mod+I" = "workspace-set-layout toggle scrolling stacking"
 
 [[window_rule]]

@@ -16,7 +16,6 @@ let
 
   hostAliases = {
     nswitch = "sudo nixos-rebuild switch --flake ~/nixos-config#${host}";
-    nupgrade = "cd ~/nixos-config && nix flake update && sudo nixos-rebuild switch --flake .#${host}";
   };
 in
 {
@@ -51,6 +50,28 @@ in
         fi
 
         command rm -f -- "$tmp"
+      }
+
+      function nupgrade() {
+        local config="$HOME/nixos-config"
+
+        if [[ -n "$(git -C "$config" status --porcelain)" ]]; then
+          echo "Committing git tree..."
+          git -C "$config" add -A
+          git -C "$config" commit -m "Upgrade attempt" || return 1
+        fi
+
+        noctalia msg caffeine-enable || return 1
+
+        cd "$config"
+        nix flake update
+        nswitch
+
+        local result=$?
+
+        noctalia msg caffeine-disable
+
+        return $result
       }
 
       if [[ -o interactive ]]; then
