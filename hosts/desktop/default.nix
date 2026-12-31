@@ -7,5 +7,5 @@
     ../../modules/nixos/minecraft-server.nix
   ];
 
-  networking.hostName = "desktop";
+  networking.hostName = "Desktop-Sam";
 }

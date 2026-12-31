@@ -6,7 +6,7 @@
     ../../modules/nixos/common.nix
   ];
 
-  networking.hostName = "laptop";
+  networking.hostName = "Laptop-Sam";
 
   services.upower.enable = true;
   
