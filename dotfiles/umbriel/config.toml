@@ -155,7 +155,7 @@ name = "special"
 "Alt+Shift+Tab" = {action = "spawn noctalia msg window-switcher hold reverse", repeat = false}
 "Alt+Tab" = {action = "spawn noctalia msg window-switcher hold", repeat = false}
 "Mod+B" = "spawn firefox"
-"Mod+C" = "spawn code"
+"Mod+C" = "spawn codium"
 "Mod+D" = "spawn noctalia msg plugin oldirtty/color_picker:service all pick"
 "Mod+E" = "spawn luciole"
 "Mod+Grave" = "spawn noctalia msg panel-toggle control-center"
@@ -280,7 +280,7 @@ match.is_floating = false
 
 [[window_rule]]
 default_scrolling_extent = 0.66667
-match.app_id = "^code$"
+match.app_id = "^codium$"
 match.is_floating = false
 
 [[window_rule]]

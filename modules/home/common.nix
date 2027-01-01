@@ -11,7 +11,7 @@
     ./programs/zsh.nix
     ./programs/starship.nix
     ./programs/noctalia.nix
-    ./programs/vscode.nix
+    ./programs/vscodium.nix
     ./programs/luciole.nix
 
     ./desktop/gtk.nix
